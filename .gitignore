@@ -13,3 +13,4 @@ models/*.zip
 *.ckpt
 tensorboard/
 
+*.log
