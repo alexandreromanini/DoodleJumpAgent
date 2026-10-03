@@ -2,7 +2,7 @@
 
 <p align="center"><img src="assets/demo.gif" alt="Le planificateur joue à Doodle Jump" width="300"></p>
 
-**L'agent joue sur un jeu Doodle Jump écrit en python que j'ai trouvé sur github ([LunaTMT/Doodle-Jump](https://github.com/LunaTMT/Doodle-Jump)). Il y joue toucher aux règles.**
+**L'agent joue sur un jeu Doodle Jump écrit en python que j'ai trouvé sur github ([LunaTMT/Doodle-Jump](https://github.com/LunaTMT/Doodle-Jump)). Il y joue sans toucher aux règles.**
 Deux approches sont comparées sur les mêmes 100 parties : un planificateur qui simule la physique exacte du jeu,
 et un agent PPO (Stable-Baselines3) qui apprend sans connaître les règles.
 
@@ -74,6 +74,11 @@ L'environnement ([`src/doodle_agent/env.py`](src/doodle_agent/env.py)) suit l'AP
 à la mort, au gel du jeu, au plafond de frames, ou après 20 s sans gagner de hauteur.
 
 ### 3. Le planificateur
+
+Le jeu étant entièrement observable et déterministe, une référence solide consiste à exploiter sa physique
+exacte. L'approche apprise, PPO, est ensuite mesurée contre elle. La neuroévolution, aussi envisagée, a été
+écartée : même signal d'apprentissage que PPO, avec des scores très bruités d'une seed à l'autre.
+
 
 [`src/doodle_agent/planner.py`](src/doodle_agent/planner.py) recalcule son plan à chaque frame (*model predictive
 control*). Son modèle reproduit l'arithmétique exacte du jeu : intégration d'Euler, caméra qui défile par pas
@@ -177,7 +182,7 @@ Tous les hyperparamètres sont dans [`configs/default.toml`](configs/default.tom
 
 ```
 configs/       hyperparamètres (planificateur, PPO, imitation, évaluation)
-docs/          analyse du jeu et choix de l'approche
+docs/          analyse détaillée du jeu
 scripts/       train, evaluate, play, record, plot
 src/doodle_agent/
   sim.py       chargement du jeu (headless ou fenêtré), constantes
