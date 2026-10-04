@@ -138,7 +138,7 @@ d'entraînement le fait sur-apprendre. Le choix du planificateur (gauche ou droi
 l'écran) dépend de calculs exacts, comme la frame de chaque contact ou ce qu'un chemin intercepte. L'observation ne permet pas de prévoir ces décisions sans refaire ces calculs.
 
 Dans ce jeu entièrement observable et déterministe, connaître la physique vaut donc un facteur 9, même face à
-17 M de pas d'apprentissage. PPO plafonne parce que son observation ne contient pas les quantités que le
+17,5 M de pas d'apprentissage. PPO plafonne parce que son observation ne contient pas les quantités que le
 planificateur calcule. La suite logique serait un hybride qui donne à l'agent les atterrissages atteignables
 calculés par le modèle physique.
 
